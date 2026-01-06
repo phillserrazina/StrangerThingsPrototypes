@@ -1,0 +1,18 @@
+{
+    "name": "StrangerThings.UI",
+    "rootNamespace": "",
+    "references": [
+        "GUID:fcd70d9e52862b944b4cf9f398caa90b",
+        "GUID:65fe0d67a5bad4b488a086935a8bf291",
+        "GUID:1aa0aee301805d747a2a9465c9ad431b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+using UnityEngine;
+
+namespace Juice
+{
+	public class #SCRIPTNAME# : MonoBehaviour 
+	{
+		// VARIABLES
+	
+		// EXECUTION FUNCTIONS
+	
+		// METHODS
+		
+		// CALLBACKS
+
+		// HELPER CLASSES
+	}
+}

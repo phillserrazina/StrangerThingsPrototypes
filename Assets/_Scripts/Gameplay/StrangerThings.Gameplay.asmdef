@@ -1,0 +1,17 @@
+{
+    "name": "StrangerThings.Gameplay",
+    "rootNamespace": "",
+    "references": [
+        "GUID:fcd70d9e52862b944b4cf9f398caa90b",
+        "GUID:1aa0aee301805d747a2a9465c9ad431b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

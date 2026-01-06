@@ -1,0 +1,16 @@
+{
+    "name": "StrangerThings.Core",
+    "rootNamespace": "",
+    "references": [
+        "GUID:1aa0aee301805d747a2a9465c9ad431b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
