@@ -20,9 +20,6 @@ namespace Lucerna.Entities
 			}
 		}
 
-        // EXECUTION FUNCTIONS
-        public virtual void OnMove(Vector2 direction) { }
-
 		// METHODS
 		public virtual void OnActivated() { }
 		public virtual void OnDeactivated() { }
