@@ -11,24 +11,26 @@ namespace StrangerThings.Gameplay.Entities
         [SerializeField] private NavMeshAgent agent;
         [SerializeField] private Transform goal;
 
-        private AIMovement movementHandler;
+        private AIMovement movement;
+        private float animationValue = 0f;
 
         // EXECUTION FUNCTIONS
         private void Awake()
         {
-            movementHandler = new AIMovement(agent);
+            movement = new AIMovement(agent);
         }
 
         private void Start()
         {
-            movementHandler.ReceiveMovementInput(goal.position);
+            movement.ReceiveMovementInput(goal.position);
         }
 
         private void Update()
         {
-            movementHandler.Update(Time.deltaTime);
-            Animator.UpdateAnimator("Speed", movementHandler.CurrentSpeed);
-            Debug.Log($"Speed: " + movementHandler.CurrentSpeed);
+            movement.Update(Time.deltaTime);
+
+            animationValue = Mathf.Lerp(animationValue, movement.CurrentSpeed, 5f * Time.deltaTime);
+            Animator.UpdateAnimator("Speed", movement.CurrentSpeed);
         }
 
         // METHODS
