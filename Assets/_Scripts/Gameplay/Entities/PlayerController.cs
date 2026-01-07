@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 
 using Lucerna.Entities;
 
-using StrangerThings.Data;
+using StrangerThings.Gameplay.Data;
+using StrangerThings.Gameplay.Environment;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -12,6 +13,7 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         [SerializeField] private EntityConfigSO config;
         [SerializeField] private CharacterController characterController;
+        [SerializeField] private Portal portal;
         
         private IMovement movement;
         private AnimationHandler animations;
@@ -29,6 +31,11 @@ namespace StrangerThings.Gameplay.Entities
         {
             movement.Update(Time.deltaTime);
             animations.Update(Time.deltaTime);
+
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                portal.Enter(this);
+            }
         }
 
         // METHODS
@@ -37,5 +44,7 @@ namespace StrangerThings.Gameplay.Entities
             Vector2 inputValue = input.Get<Vector2>();
             movement.ReceiveMovementInput(new Vector3(inputValue.x, 0f, inputValue.y));
         }
+
+        public void TeleportTo(Vector3 point) => movement.TeleportTo(point);
     }
 }

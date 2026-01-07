@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 
-using StrangerThings.Data;
+using StrangerThings.Gameplay.Data;
 
 namespace StrangerThings.Gameplay.Entities
 {

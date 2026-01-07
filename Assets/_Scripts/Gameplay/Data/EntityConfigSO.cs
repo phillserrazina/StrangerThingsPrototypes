@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace StrangerThings.Data
+namespace StrangerThings.Gameplay.Data
 {
 	[CreateAssetMenu(menuName = "Stranger Things/Entity Config", fileName = "[Entity Config]")]
 	public class EntityConfigSO : ScriptableObject 

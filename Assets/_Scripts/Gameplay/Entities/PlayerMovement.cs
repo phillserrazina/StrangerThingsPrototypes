@@ -1,5 +1,6 @@
-using StrangerThings.Data;
 using UnityEngine;
+
+using StrangerThings.Gameplay.Data;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -56,6 +57,13 @@ namespace StrangerThings.Gameplay.Entities
         public void Stop()
         {
             characterController.Move(Vector3.zero);
+        }
+
+        public void TeleportTo(Vector3 point)
+        {
+            characterController.enabled = false;
+            characterController.transform.position = point;
+            characterController.enabled = true;
         }
 
         // CALLBACKS
