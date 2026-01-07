@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 using Lucerna.Entities;
+
 using StrangerThings.Data;
 
 namespace StrangerThings.Gameplay.Entities
@@ -14,13 +15,16 @@ namespace StrangerThings.Gameplay.Entities
         [SerializeField] private NavMeshAgent agent;
         [SerializeField] private Transform goal;
 
-        private AIMovement movement;
-        private float animationValue = 0f;
+        private IMovement movement;
+        private AnimationHandler animations;
 
         // EXECUTION FUNCTIONS
-        private void Awake()
+        public override void OnAwake()
         {
+            base.OnAwake();
+
             movement = new AIMovement(agent, config);
+            animations = new AnimationHandler(Animator, movement, config);
         }
 
         private void Start()
@@ -31,15 +35,7 @@ namespace StrangerThings.Gameplay.Entities
         private void Update()
         {
             movement.Update(Time.deltaTime);
-
-            animationValue = Mathf.Lerp(animationValue, movement.CurrentSpeed, 5f * Time.deltaTime);
-            Animator.UpdateAnimator("Speed", movement.CurrentSpeed);
+            animations.Update(Time.deltaTime);
         }
-
-        // METHODS
-
-        // CALLBACKS
-
-        // HELPER CLASSES
     }
 }
