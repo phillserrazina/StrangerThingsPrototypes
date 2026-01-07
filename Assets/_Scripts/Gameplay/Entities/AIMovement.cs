@@ -3,6 +3,8 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 
+using StrangerThings.Data;
+
 namespace StrangerThings.Gameplay.Entities
 {
     public class AIMovement : IMovement
@@ -10,14 +12,18 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         public float CurrentSpeed => agent.velocity.magnitude;
 
+        private readonly EntityConfigSO config;
         private readonly NavMeshAgent agent;
 
         public event EventHandler OnArrival;
 
         // CONSTRUCTOR
-        public AIMovement(NavMeshAgent agent)
+        public AIMovement(NavMeshAgent agent, EntityConfigSO config)
         {
             this.agent = agent;
+            this.config = config;
+
+            agent.speed = config.MovementSpeed;
         }
 
         // EXECUTION FUNCTIONS

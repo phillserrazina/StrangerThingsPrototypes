@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa95a99453784354d8c5024c3169013a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: StrangerThings.Gameplay::StrangerThings.Gameplay.Entities.AIController
+  config: {fileID: 11400000, guid: 8c0762996496a73408c07500df80d609, type: 2}
   agent: {fileID: 7921906206517763045}
   goal: {fileID: 0}
 --- !u!114 &5774026907724821837

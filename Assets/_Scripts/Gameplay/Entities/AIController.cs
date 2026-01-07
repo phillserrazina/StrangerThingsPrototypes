@@ -2,12 +2,15 @@ using UnityEngine;
 using UnityEngine.AI;
 
 using Lucerna.Entities;
+using StrangerThings.Data;
 
 namespace StrangerThings.Gameplay.Entities
 {
 	public class AIController : EntityController
 	{
         // VARIABLES
+        [SerializeField] private EntityConfigSO config;
+
         [SerializeField] private NavMeshAgent agent;
         [SerializeField] private Transform goal;
 
@@ -17,7 +20,7 @@ namespace StrangerThings.Gameplay.Entities
         // EXECUTION FUNCTIONS
         private void Awake()
         {
-            movement = new AIMovement(agent);
+            movement = new AIMovement(agent, config);
         }
 
         private void Start()

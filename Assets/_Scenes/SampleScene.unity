@@ -1674,6 +1674,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac1ee8389f71311419f8192cce03cdac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: StrangerThings.Gameplay::StrangerThings.Gameplay.Entities.PlayerController
+  config: {fileID: 11400000, guid: 8e084bdf27a94f5429af0d66140713cc, type: 2}
   characterController: {fileID: 8652700524081585845}
 --- !u!143 &8652700524081585845
 CharacterController:

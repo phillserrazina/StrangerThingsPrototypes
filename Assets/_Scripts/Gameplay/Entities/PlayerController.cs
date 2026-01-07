@@ -2,12 +2,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 using Lucerna.Entities;
+using StrangerThings.Data;
 
 namespace StrangerThings.Gameplay.Entities
 {
 	public class PlayerController : EntityController 
 	{
         // VARIABLES
+        [SerializeField] private EntityConfigSO config;
         [SerializeField] private CharacterController characterController;
         
         private PlayerMovement movement;
@@ -16,14 +18,14 @@ namespace StrangerThings.Gameplay.Entities
         // EXECUTION FUNCTIONS
         private void Awake()
         {
-            movement = new PlayerMovement(characterController);
+            movement = new PlayerMovement(characterController, config);
         }
 
         private void Update()
         {
             movement.Update(Time.deltaTime);
 
-            animationValue = Mathf.Lerp(animationValue, movement.CurrentSpeed, 5f * Time.deltaTime);
+            animationValue = Mathf.MoveTowards(animationValue, movement.CurrentSpeed, config.BlendSpeed * Time.deltaTime);
             Animator.UpdateAnimator("Speed", animationValue);
         }
 

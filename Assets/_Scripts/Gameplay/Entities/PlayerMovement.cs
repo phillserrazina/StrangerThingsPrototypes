@@ -1,3 +1,4 @@
+using StrangerThings.Data;
 using UnityEngine;
 
 namespace StrangerThings.Gameplay.Entities
@@ -5,18 +6,20 @@ namespace StrangerThings.Gameplay.Entities
     public class PlayerMovement : IMovement
     {
         // VARIABLES
-        public float CurrentSpeed => characterController.velocity.magnitude;
+        public float CurrentSpeed => currentInput.magnitude;
         private float currentVerticalSpeed = 0f;
 
+        private readonly EntityConfigSO config;
         private readonly CharacterController characterController;
 
         private Vector3 currentInput;
         private Vector3 currentDirection;
 
         // CONSTRUCTOR
-        public PlayerMovement(CharacterController characterController)
+        public PlayerMovement(CharacterController characterController, EntityConfigSO config)
         {
             this.characterController = characterController;
+            this.config = config;
         }
 
         // EXECUTION FUNCTIONS
@@ -26,14 +29,14 @@ namespace StrangerThings.Gameplay.Entities
                                     + Camera.main.transform.right * currentInput.x;
             movementInput.y = 0f;
 
-            currentDirection = Vector3.Lerp(currentDirection, movementInput, 5 * deltaTime);
+            currentDirection = Vector3.MoveTowards(currentDirection, movementInput, config.MovementSmoothness * deltaTime);
 
             if (movementInput.magnitude > 0f)
             {
                 characterController.transform.forward = currentDirection;
             }
 
-            Vector3 velocity = currentDirection * deltaTime * 2f;
+            Vector3 velocity = config.MovementSpeed * deltaTime * currentDirection;
             if (characterController.isGrounded)
             {
                 currentVerticalSpeed = 0;
