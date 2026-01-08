@@ -6,6 +6,9 @@ namespace StrangerThings.Gameplay.Data
 	public class EntityConfigSO : ScriptableObject 
 	{
         // VARIABLES
+        [Header("Health")]
+        public float Health = 5f;
+
         [Header("Movement")]
         public float MovementSpeed = 10f;
         public float MovementSmoothness = 5f;

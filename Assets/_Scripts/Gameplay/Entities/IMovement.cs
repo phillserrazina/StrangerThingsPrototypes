@@ -15,6 +15,7 @@ namespace StrangerThings.Gameplay.Entities
         public void ReceiveMovementInput(Vector3 input);
 		public void Stop();
 
+        public virtual void SetMovementEnabled(bool enabled) { }
         public virtual void TeleportTo(Vector3 point) { }
     }
 }

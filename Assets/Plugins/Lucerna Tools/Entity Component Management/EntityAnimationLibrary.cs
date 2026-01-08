@@ -16,7 +16,7 @@ namespace Lucerna.Entities
         public void UpdateAnimator(string key, float val, float time) { if (Animator != null) Animator.SetFloat(key, val, time, Time.deltaTime); }
         public void UpdateLayerWeight(int layerIndex, float value) => Animator.SetLayerWeight(layerIndex, value);
 
-        public void Play(string animationName, float transitionDuration = 0f)
+        public void Play(string animationName, float transitionDuration = 0f, float timeOffset = 0f)
         {
             if (!Animator.gameObject.activeSelf)
             {
@@ -34,7 +34,7 @@ namespace Lucerna.Entities
             }
             else
             {
-                Animator.CrossFadeInFixedTime(animationName, transitionDuration);
+                Animator.CrossFadeInFixedTime(animationName, transitionDuration, 0, timeOffset);
             }
         }
 
