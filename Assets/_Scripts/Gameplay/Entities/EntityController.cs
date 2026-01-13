@@ -35,7 +35,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             base.OnAwake();
 
-			Health = new EntityHealth(config);
+			Health = new EntityHealth(this, config);
             Animations = new AnimationHandler(Animator, Health, Movement, Attack, config);
         }
 

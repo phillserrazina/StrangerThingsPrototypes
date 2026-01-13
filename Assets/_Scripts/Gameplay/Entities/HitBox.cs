@@ -9,8 +9,6 @@ namespace StrangerThings.Gameplay.Entities
         // EXECUTION FUNCTIONS
         private void OnTriggerEnter(Collider other)
         {
-            Debug.Log(other.gameObject.name);
-
             if (other.TryGetComponent(out IDamageable damageable) && (Object)damageable != Controller)
             {
                 Controller.Attack.DealDamage(damageable);

@@ -11,13 +11,15 @@ namespace StrangerThings.Gameplay.Entities
         public float CurrentHealth { get; private set; }
 
         private readonly EntityConfigSO config;
+        private readonly EntityController controller;
 
         public event Action OnDeath;
         public event Action OnTakeDamage;
 
         // CONSTRUCTOR
-        public EntityHealth(EntityConfigSO config)
+        public EntityHealth(EntityController controller, EntityConfigSO config)
         {
+            this.controller = controller;
             this.config = config;
             CurrentHealth = MaxHealth;
         }
@@ -25,6 +27,12 @@ namespace StrangerThings.Gameplay.Entities
         // METHODS
         public void TakeDamage(float damage)
         {
+            if (config.TakeDamageEffect != null)
+            {
+                GameObject spawnedEffects = MonoBehaviour.Instantiate(config.TakeDamageEffect, controller.transform.position + Vector3.up * 1.3f, controller.transform.rotation);
+                MonoBehaviour.Destroy(spawnedEffects, 2f);
+            }
+
             CurrentHealth -= damage;
             CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
         

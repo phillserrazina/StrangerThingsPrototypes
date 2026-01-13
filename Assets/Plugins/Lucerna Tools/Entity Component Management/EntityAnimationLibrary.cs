@@ -16,14 +16,14 @@ namespace Lucerna.Entities
         public void UpdateAnimator(string key, float val, float time) { if (Animator != null) Animator.SetFloat(key, val, time, Time.deltaTime); }
         public void UpdateLayerWeight(int layerIndex, float value) => Animator.SetLayerWeight(layerIndex, value);
 
-        public void Play(string animationName, float transitionDuration = 0f, float timeOffset = 0f)
+        public void Play(string animationName, float transitionDuration = 0f, float timeOffset = 0f, bool startOverIfAlreadyPlaying = false)
         {
             if (!Animator.gameObject.activeSelf)
             {
                 return;
             }
 
-            if (IsPlaying(animationName))
+            if (IsPlaying(animationName) && !startOverIfAlreadyPlaying)
             {
                 return;
             }

@@ -1,3 +1,4 @@
+using Lucerna.Managers;
 using System;
 
 namespace StrangerThings.Gameplay.Entities
@@ -7,7 +8,7 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         private readonly IMovement movement;
 
-        public event Action OnAttackStarted;
+        public event Action<string> OnAttackStarted;
         public event Action OnAttackFinished;
 
         public bool IsAttacking { get; private set; } = false;
@@ -19,25 +20,21 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // METHODS
-        public void StartAttack()
+        public virtual void StartAttack(string attackName)
         {
-            if (IsAttacking)
-            {
-                return;
-            }
-
             IsAttacking = true;
 
             movement.SetMovementEnabled(false);
-            OnAttackStarted?.Invoke();
+            OnAttackStarted?.Invoke(attackName);
         }
 
         public void DealDamage(IDamageable target)
         {
+            CameraManager.Instance.ShakeCamera(0.1f, 3f, 8f);
             target.TakeDamage(10f);
         }
 
-        public void FinishAttack()
+        public virtual void FinishAttack()
         {
             IsAttacking = false;
             

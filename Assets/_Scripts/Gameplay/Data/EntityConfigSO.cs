@@ -8,6 +8,8 @@ namespace StrangerThings.Gameplay.Data
         // VARIABLES
         [Header("Health")]
         public float Health = 5f;
+        public GameObject TakeDamageEffect;
+        public GameObject GetEatenEffect;
 
         [Header("Movement")]
         public float MovementSpeed = 10f;

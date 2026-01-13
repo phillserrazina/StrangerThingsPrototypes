@@ -17,6 +17,8 @@ namespace StrangerThings.Gameplay.Entities
 
         public event EventHandler OnArrival;
 
+        private bool movementIsEnabled = true;
+
         // CONSTRUCTOR
         public AIMovement(NavMeshAgent agent, EntityConfigSO config)
         {
@@ -39,7 +41,10 @@ namespace StrangerThings.Gameplay.Entities
         // METHODS
         public void ReceiveMovementInput(Vector3 input)
         {
-            MoveToPoint(input);
+            if (movementIsEnabled)
+            {
+                MoveToPoint(input);
+            }
         }
 
         public void Stop()
@@ -51,6 +56,16 @@ namespace StrangerThings.Gameplay.Entities
         {
             agent.isStopped = false;
             agent.SetDestination(point);
+        }
+
+        public void SetMovementEnabled(bool enabled)
+        {
+            movementIsEnabled = enabled;
+
+            if (!movementIsEnabled)
+            {
+                Stop();
+            }
         }
     }
 }

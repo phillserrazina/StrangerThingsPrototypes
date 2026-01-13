@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Demogorgon Animator Override Controller
+  m_Controller: {fileID: 9100000, guid: d3adde6d7e670dd48ad9fbaa39d62bf3, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -203655887218126122, guid: 28c5b328b30e0f848872e731da5e6f97, type: 3}
+    m_OverrideClip: {fileID: 6165553400957861818, guid: 8770c51fc94fd884dbc27c8ba860d484, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: 2abd8d32be48f2e44bec2817d992b5d3, type: 3}
+    m_OverrideClip: {fileID: 6165553400957861818, guid: 58556cdba175a614a93b4c5003ec7cf1, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: e64aa5103dda40a4fa84de6b1f341b37, type: 3}
+    m_OverrideClip: {fileID: 6165553400957861818, guid: e4a1f5542a95957469aaa32a2cf7a9e7, type: 3}

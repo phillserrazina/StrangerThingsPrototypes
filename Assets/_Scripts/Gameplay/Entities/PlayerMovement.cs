@@ -67,7 +67,6 @@ namespace StrangerThings.Gameplay.Entities
 
         public void Stop()
         {
-            currentInput = Vector3.zero;
             currentDirection = Vector3.zero;
             characterController.Move(Vector3.zero);
         }

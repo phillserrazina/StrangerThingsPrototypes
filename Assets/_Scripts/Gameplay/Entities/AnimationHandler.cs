@@ -56,12 +56,12 @@ namespace StrangerThings.Gameplay.Entities
 
         private void EntityHealth_OnTakeDamage()
         {
-            animator.Play("Take Damage", 0.1f);
+            animator.Play("Take Damage", 0.1f, 0.2f, true);
         }
 
-        private void AttackHandler_OnAttackStarted()
+        private void AttackHandler_OnAttackStarted(string attackName)
         {
-            animator.Play("Attack", 0.1f);
+            animator.Play(attackName, 0.1f);
         }
 	}
 }
