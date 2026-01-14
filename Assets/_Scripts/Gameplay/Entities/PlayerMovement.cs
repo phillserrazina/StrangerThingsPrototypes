@@ -7,7 +7,28 @@ namespace StrangerThings.Gameplay.Entities
     public class PlayerMovement : IMovement
     {
         // VARIABLES
-        public float CurrentSpeed => movementIsEnabled ? currentInput.magnitude : 0f;
+        public float CurrentSpeed
+        {
+            get
+            {
+                if (!movementIsEnabled)
+                {
+                    return 0f;
+                }
+
+                if (IsSprinting)
+                {
+                    return 2f;
+                }
+
+                if (currentInput.magnitude > 0f)
+                {
+                    return 1f;
+                }
+
+                return 0f;
+            }
+        }
         private float currentVerticalSpeed = 0f;
 
         private readonly EntityConfigSO config;
@@ -17,6 +38,8 @@ namespace StrangerThings.Gameplay.Entities
 
         private Vector3 currentInput;
         private Vector3 currentDirection;
+
+        public bool IsSprinting = false;
 
         private bool movementIsEnabled = true;
 
@@ -48,7 +71,7 @@ namespace StrangerThings.Gameplay.Entities
                 characterController.transform.forward = currentDirection;
             }
 
-            Vector3 velocity = config.MovementSpeed * deltaTime * currentDirection;
+            Vector3 velocity = (IsSprinting ? config.SprintSpeed : config.MovementSpeed) * deltaTime * currentDirection;
             if (characterController.isGrounded)
             {
                 currentVerticalSpeed = 0;

@@ -12,7 +12,8 @@ namespace StrangerThings.Gameplay.Data
         public GameObject GetEatenEffect;
 
         [Header("Movement")]
-        public float MovementSpeed = 10f;
+        public float MovementSpeed = 2.5f;
+        public float SprintSpeed = 6f;
         public float MovementSmoothness = 5f;
 
         [Header("Animations")]

@@ -1,3 +1,4 @@
+using Lucerna.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,18 @@ namespace StrangerThings.Gameplay.Entities
             {
                 entity.RequestToGetEatenBy(this);
             }
+
+            if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
+            {
+                CameraManager.Instance.SetActiveCamera("Sprint Camera");
+                (Movement as PlayerMovement).IsSprinting = true;
+            }
+            else if (Keyboard.current.leftShiftKey.wasReleasedThisFrame)
+            {
+                CameraManager.Instance.SetActiveCamera("Default Camera");
+                (Movement as PlayerMovement).IsSprinting = false;
+            }
+
         }
 
         // METHODS
