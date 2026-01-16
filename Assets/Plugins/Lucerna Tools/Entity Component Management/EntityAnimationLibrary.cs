@@ -46,5 +46,10 @@ namespace Lucerna.Entities
         }
 
         public void SetAnimator(AnimatorOverrideController controller) => Animator.runtimeAnimatorController = controller;
+
+        public bool IsActivelyPlaying()
+        {
+            return Animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0.99f;
+        }
     }
 }
