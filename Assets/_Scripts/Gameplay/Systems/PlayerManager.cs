@@ -25,7 +25,7 @@ namespace StrangerThings.Gameplay.Systems
             if (spawnedPlayer == null)
             {
                 spawnedPlayer = Instantiate(playerPrefab, transform);
-                spawnedPlayer.TeleportTo(transform.position, transform.rotation);
+                spawnedPlayer.TeleportTo(spawnPoint.position, spawnPoint.rotation);
             }
 
             OnPlayerSpawned?.Invoke(spawnedPlayer);
