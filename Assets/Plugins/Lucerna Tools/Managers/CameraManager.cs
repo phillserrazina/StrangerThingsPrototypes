@@ -16,6 +16,7 @@ namespace Lucerna.Managers
 		// VARIABLES
         [SerializeField] private CinemachineCamera defaultCamera;
 		[SerializeField] private CinemachineCamera[] allCameras;
+		[SerializeField] private CinemachineCamera[] playerCameras;
 
         public CinemachineCamera CurrentActiveCamera { get; private set; } = null;
 
@@ -27,9 +28,9 @@ namespace Lucerna.Managers
         {
             base.Awake();
 
-            if (allCameras.Length > 0)
+            if (playerCameras.Length > 0)
             {
-                CurrentActiveCamera = allCameras[0];
+                CurrentActiveCamera = playerCameras[0];
             }
         }
 
@@ -108,7 +109,10 @@ namespace Lucerna.Managers
 
         public void SetFollow(Transform target)
         {
-            CurrentActiveCamera.Follow = target;
+            foreach (var cam in playerCameras)
+            {
+                cam.Follow = target;
+            }
         }
 
         private IEnumerator ShakeCameraCoroutine(float duration, float amplitude = 1, float frequency = 1f, bool smooth = true)
