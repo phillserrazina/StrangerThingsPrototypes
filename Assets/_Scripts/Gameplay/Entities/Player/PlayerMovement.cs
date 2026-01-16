@@ -16,14 +16,9 @@ namespace StrangerThings.Gameplay.Entities
                     return 0f;
                 }
 
-                if (IsSprinting)
-                {
-                    return 2f;
-                }
-
                 if (currentInput.magnitude > 0f)
                 {
-                    return 1f;
+                    return IsSprinting ? 2f : 1f;
                 }
 
                 return 0f;
@@ -116,9 +111,5 @@ namespace StrangerThings.Gameplay.Entities
                 Stop();
             }
         }
-
-        // CALLBACKS
-
-        // HELPER CLASSES
     }
 }

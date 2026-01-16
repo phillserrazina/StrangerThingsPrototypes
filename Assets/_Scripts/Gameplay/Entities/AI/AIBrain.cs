@@ -99,13 +99,14 @@ namespace StrangerThings.Gameplay.Entities
         {
             base.Update(deltaTime);
 
-            controller.transform.LookAt(target.transform.position);
-
             if (!controller.Attack.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > 12f)
             {
                 controller.Movement.ReceiveMovementInput(target.transform.position);
                 return;
             }
+
+            controller.Movement.Stop();
+            controller.transform.LookAt(target.transform.position);
 
             currentCooldown -= deltaTime;
 
