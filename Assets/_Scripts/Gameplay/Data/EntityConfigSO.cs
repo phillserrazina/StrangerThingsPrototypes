@@ -16,6 +16,9 @@ namespace StrangerThings.Gameplay.Data
         public float SprintSpeed = 6f;
         public float MovementSmoothness = 5f;
 
+        [Header("Attack")]
+        public float AttackRange = 10f;
+
         [Header("Interactions")]
         public float InteractionRange = 1f;
 

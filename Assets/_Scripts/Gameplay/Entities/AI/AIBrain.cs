@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using StrangerThings.Gameplay.Data;
+
 namespace StrangerThings.Gameplay.Entities
 {
 	public class AIBrain 
@@ -8,15 +10,18 @@ namespace StrangerThings.Gameplay.Entities
         private EntityController currentTarget;
 
         private readonly AIController controller;
+        private readonly EntityConfigSO config;
 
         private AIState currentState;
 
         // CONSTRUCTOR
-        public AIBrain(AIController controller)
+        public AIBrain(AIController controller, EntityConfigSO config)
         {
             this.controller = controller;
+            this.config = config;
+
             currentTarget = GetClosestTarget();
-            currentState = new AttackState(controller, currentTarget);
+            currentState = new AttackState(controller, currentTarget, config);
 
             controller.Health.OnDeath += EntityHealth_OnDeath;
         }
@@ -27,7 +32,7 @@ namespace StrangerThings.Gameplay.Entities
             if (currentTarget == null)
             {
                 currentTarget = GetClosestTarget();
-                currentState = new AttackState(controller, currentTarget);
+                currentState = new AttackState(controller, currentTarget, config);
 
                 if (currentTarget == null)
                 {
@@ -84,14 +89,16 @@ namespace StrangerThings.Gameplay.Entities
     {
         // VARIABLES
         protected readonly EntityController target;
+        protected readonly EntityConfigSO config;
 
         private readonly float cooldown = 3f;
         private float currentCooldown = 0f;
 
         // CONSTRUCTOR
-        public AttackState(AIController controller, EntityController target) : base(controller)
+        public AttackState(AIController controller, EntityController target, EntityConfigSO config) : base(controller)
         {
             this.target = target;
+            this.config = config;
         }
 
         // EXECUTION FUNCTIONS
@@ -99,7 +106,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             base.Update(deltaTime);
 
-            if (!controller.Attack.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > 12f)
+            if (!controller.Attack.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > config.AttackRange)
             {
                 controller.Movement.ReceiveMovementInput(target.transform.position);
                 return;

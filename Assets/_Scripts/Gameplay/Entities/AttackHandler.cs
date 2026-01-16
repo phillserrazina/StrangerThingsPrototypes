@@ -1,5 +1,6 @@
-using Lucerna.Managers;
 using System;
+
+using Lucerna.Managers;
 
 namespace StrangerThings.Gameplay.Entities
 {

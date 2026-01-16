@@ -26,7 +26,7 @@ namespace StrangerThings.Gameplay.Entities
 
             base.OnAwake();
 
-            brain = new AIBrain(this);
+            brain = new AIBrain(this, config);
         }
 
         private void Update()
