@@ -23,8 +23,10 @@ namespace Lucerna.Managers
         //public float DefaultCameraCurrentFOV => CurrentActiveCamera.m_Lens.FieldOfView;
 
         // EXECUTION FUNCTIONS
-        private void Start()
+        protected override void Awake()
         {
+            base.Awake();
+
             if (allCameras.Length > 0)
             {
                 CurrentActiveCamera = allCameras[0];

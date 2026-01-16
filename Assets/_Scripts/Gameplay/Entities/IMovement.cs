@@ -16,6 +16,6 @@ namespace StrangerThings.Gameplay.Entities
 		public void Stop();
 
         public virtual void SetMovementEnabled(bool enabled) { }
-        public virtual void TeleportTo(Vector3 point) { }
+        public virtual void TeleportTo(Vector3 point, Quaternion? rotation = null) { }
     }
 }
