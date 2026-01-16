@@ -16,15 +16,10 @@ namespace StrangerThings.Gameplay.Data
         public float SprintSpeed = 6f;
         public float MovementSmoothness = 5f;
 
+        [Header("Interactions")]
+        public float InteractionRange = 1f;
+
         [Header("Animations")]
         public float BlendSpeed = 10f;
-
-        // EXECUTION FUNCTIONS
-
-        // METHODS
-
-        // CALLBACKS
-
-        // HELPER CLASSES
     }
 }

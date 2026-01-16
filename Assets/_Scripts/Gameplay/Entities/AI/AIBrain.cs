@@ -17,12 +17,24 @@ namespace StrangerThings.Gameplay.Entities
             this.controller = controller;
             currentTarget = GetClosestTarget();
             currentState = new AttackState(controller, currentTarget);
+
             controller.Health.OnDeath += EntityHealth_OnDeath;
         }
 
         // EXECUTION FUNCTIONS
         public void Update(float deltaTime)
         {
+            if (currentTarget == null)
+            {
+                currentTarget = GetClosestTarget();
+                currentState = new AttackState(controller, currentTarget);
+
+                if (currentTarget == null)
+                {
+                    return;
+                }
+            }
+
             if (currentTarget.Health.CurrentHealth <= 0f)
             {
                 currentState = new IdleState(controller);
@@ -86,8 +98,6 @@ namespace StrangerThings.Gameplay.Entities
         public override void Update(float deltaTime)
         {
             base.Update(deltaTime);
-
-            
 
             controller.transform.LookAt(target.transform.position);
 

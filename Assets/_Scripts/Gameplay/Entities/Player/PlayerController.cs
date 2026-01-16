@@ -1,6 +1,7 @@
-using Lucerna.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+using Lucerna.Managers;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -8,14 +9,16 @@ namespace StrangerThings.Gameplay.Entities
 	{
         // VARIABLES
         [SerializeField] private CharacterController characterController;
-        [SerializeField] private EatableEntityHandler entity;
+
+        private EntityInteractionHandler interactions;
 
         // EXECUTION FUNCTIONS
         public override void OnAwake()
         {
             Movement = new PlayerMovement(characterController, config);
             Attack = new PlayerAttack(Movement);
-         
+            interactions = new EntityInteractionHandler(this, config);
+
             base.OnAwake();
         }
 
@@ -23,11 +26,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             Movement.Update(Time.deltaTime);
             Animations.Update(Time.deltaTime);
-
-            if (Keyboard.current.eKey.wasPressedThisFrame)
-            {
-                entity.RequestToGetEatenBy(this);
-            }
+            interactions.Update(Time.deltaTime);
 
             if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
             {
@@ -39,7 +38,6 @@ namespace StrangerThings.Gameplay.Entities
                 CameraManager.Instance.SetActiveCamera("Default Camera");
                 (Movement as PlayerMovement).IsSprinting = false;
             }
-
         }
 
         // METHODS
@@ -47,6 +45,14 @@ namespace StrangerThings.Gameplay.Entities
         {
             Vector2 inputValue = input.Get<Vector2>();
             Movement.ReceiveMovementInput(new Vector3(inputValue.x, 0f, inputValue.y));
+        }
+
+        public void OnInteract(InputValue input)
+        {
+            if (input.isPressed)
+            {
+                interactions.TryInteract();
+            }
         }
 
         public void OnLightAttack(InputValue input)

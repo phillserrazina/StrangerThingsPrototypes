@@ -1,11 +1,14 @@
-using DG.Tweening;
-using Lucerna.Managers;
 using System.Collections;
+
 using UnityEngine;
+
+using DG.Tweening;
+
+using StrangerThings.Gameplay.Environment;
 
 namespace StrangerThings.Gameplay.Entities
 {
-	public class EatableEntityHandler : MonoBehaviour 
+	public class EatableEntityHandler : MonoBehaviour, IInteractable
 	{
 		// VARIABLES
 		[SerializeField] private Transform eatingPoint;
@@ -13,9 +16,10 @@ namespace StrangerThings.Gameplay.Entities
 		[SerializeField] private float deathDelay = 6.3f;
 
         // METHODS
-        public void RequestToGetEatenBy(EntityController entity)
-		{
-            StartCoroutine(EatSequenceCoroutine(entity));
+        public bool Interact(EntityController entity)
+        {
+            entity.StartCoroutine(EatSequenceCoroutine(entity));
+            return true;
         }
 
 		private IEnumerator EatSequenceCoroutine(EntityController entity)
@@ -38,7 +42,7 @@ namespace StrangerThings.Gameplay.Entities
 
             Destroy(gameObject);
 
-            yield return new WaitWhile(() => entity.Animator.IsPlaying("Eating"));
+            yield return new WaitWhile(() => entity.Animator.IsPlaying("Bite Floor"));
 
             entity.Movement.SetMovementEnabled(true);
         }

@@ -1220,7 +1220,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: StrangerThings.Gameplay::StrangerThings.LinkedAnimationHandler
   eatingPoint: {fileID: 186953824221528143}
   lookAtPoint: {fileID: 2458385474345389690}
-  deathDelay: 5.8
+  deathDelay: 4
 --- !u!136 &2802260737100124468
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1910,7 +1910,7 @@ Transform:
   m_GameObject: {fileID: 6474944440263758646}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.001, z: 0.7}
+  m_LocalPosition: {x: 0, y: 0.001, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

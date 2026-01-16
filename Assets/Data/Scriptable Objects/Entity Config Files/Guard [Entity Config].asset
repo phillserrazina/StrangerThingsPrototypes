@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3606f5d2cf51e6e4cb8fffca436cbf51, type: 3}
   m_Name: 'Guard [Entity Config]'
   m_EditorClassIdentifier: StrangerThings.Gameplay::StrangerThings.Data.EntityConfigSO
-  Health: 35
+  Health: 1
   TakeDamageEffect: {fileID: 5144971175655010633, guid: b8a250668bb4f974db6741c7faed428a, type: 3}
   GetEatenEffect: {fileID: 5144971175655010633, guid: b8a250668bb4f974db6741c7faed428a, type: 3}
   MovementSpeed: 5
+  SprintSpeed: 6
   MovementSmoothness: 5
+  InteractionRange: 1
   BlendSpeed: 10
