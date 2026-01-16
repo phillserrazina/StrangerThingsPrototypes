@@ -7,7 +7,6 @@ namespace StrangerThings.Gameplay.Entities
 	{
         // VARIABLES
         [SerializeField] private NavMeshAgent agent;
-        [SerializeField] private GameObject[] projectiles;
 
         private AIBrain brain;
 
@@ -15,7 +14,15 @@ namespace StrangerThings.Gameplay.Entities
         public override void OnAwake()
         {
             Movement = new AIMovement(agent, config);
-            Attack = new ElevenAttackHandler(Movement, projectiles);
+
+            if (config.name.Contains("Guard"))
+            {
+                Attack = new AttackHandler(this, Movement);
+            }
+            else if (config.name.Contains("Eleven"))
+            {
+                Attack = new ElevenAttackHandler(this, Movement);
+            }
 
             base.OnAwake();
 

@@ -16,7 +16,7 @@ namespace StrangerThings.Gameplay.Entities
         public override void OnAwake()
         {
             Movement = new PlayerMovement(characterController, config);
-            Attack = new PlayerAttack(Movement);
+            Attack = new PlayerAttack(this, Movement);
             interactions = new EntityInteractionHandler(this, config);
 
             base.OnAwake();
@@ -59,7 +59,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             if (input.isPressed)
             {
-                Attack.StartAttack("Light Attack");
+                Attack.StartAttack("Light Attack", null);
             }
         }
 
@@ -67,7 +67,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             if (input.isPressed)
             {
-                Attack.StartAttack("Heavy Attack");
+                Attack.StartAttack("Heavy Attack", null);
             }
         }
 

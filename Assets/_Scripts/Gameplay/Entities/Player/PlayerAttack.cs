@@ -10,12 +10,12 @@ namespace StrangerThings.Gameplay.Entities
         private bool comboIsAllowed = false;
 
         // CONSTRUCTOR
-        public PlayerAttack(IMovement movement) : base(movement)
+        public PlayerAttack(EntityController controller, IMovement movement) : base(controller, movement)
         {
         }
 
         // METHODS
-        public override void StartAttack(string attackName)
+        public override void StartAttack(string attackName, IDamageable target)
         {
             if (comboIsAllowed)
             {
@@ -29,7 +29,7 @@ namespace StrangerThings.Gameplay.Entities
 
             attackName = $"{attackName} {currentComboCounter}";
 
-            base.StartAttack(attackName);
+            base.StartAttack(attackName, target);
         }
 
         public void EnableComboPress()

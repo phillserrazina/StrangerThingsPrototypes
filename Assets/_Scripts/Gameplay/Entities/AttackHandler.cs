@@ -6,6 +6,7 @@ namespace StrangerThings.Gameplay.Entities
     public class AttackHandler : IAttack
     {
         // VARIABLES
+        protected readonly EntityController controller;
         private readonly IMovement movement;
 
         public event Action<string> OnAttackStarted;
@@ -14,13 +15,14 @@ namespace StrangerThings.Gameplay.Entities
         public bool IsAttacking { get; private set; } = false;
 
         // CONSTRUCTOR
-        public AttackHandler(IMovement movement)
+        public AttackHandler(EntityController controller, IMovement movement)
         {
+            this.controller = controller;
             this.movement = movement;
         }
 
         // METHODS
-        public virtual void StartAttack(string attackName)
+        public virtual void StartAttack(string attackName, IDamageable target)
         {
             IsAttacking = true;
 

@@ -2877,6 +2877,10 @@ PrefabInstance:
       propertyPath: <Animator>k__BackingField
       value: 
       objectReference: {fileID: 5407571714467967478}
+    - target: {fileID: 6786585741890193284, guid: f532d5c4e09a94e41bf7d1ddb63b0d3e, type: 3}
+      propertyPath: config
+      value: 
+      objectReference: {fileID: 11400000, guid: c358d130bce87ae449d7d3b6d574bf45, type: 2}
     - target: {fileID: 8118618912560144813, guid: f532d5c4e09a94e41bf7d1ddb63b0d3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

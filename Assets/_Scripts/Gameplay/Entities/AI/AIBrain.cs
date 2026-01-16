@@ -111,7 +111,7 @@ namespace StrangerThings.Gameplay.Entities
 
             if (currentCooldown <= 0f)
             {
-                controller.Attack.StartAttack("Attack");
+                controller.Attack.StartAttack("Attack", target);
                 currentCooldown = cooldown;
             }
         }

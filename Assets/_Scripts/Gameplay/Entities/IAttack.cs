@@ -9,7 +9,7 @@ namespace StrangerThings.Gameplay.Entities
 		// EXECUTION FUNCTIONS
 
 		// METHODS
-		public void StartAttack(string attackName);
+		public void StartAttack(string attackName, IDamageable target);
 		public virtual void FinishAttack() { }
 
         // CALLBACKS
