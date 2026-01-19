@@ -14,7 +14,6 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
 		[SerializeField] private Transform eatingPoint;
 		[SerializeField] private Transform lookAtPoint;
-		[SerializeField] private float deathDelay = 6.3f;
 
         private EntityController controller;
 
@@ -27,7 +26,7 @@ namespace StrangerThings.Gameplay.Entities
         // METHODS
         public bool Interact(EntityController entity)
         {
-            if (controller.Health.CurrentHealth > 0)
+            if (controller.IsDead)
             {
                 return false;
             }
@@ -42,33 +41,8 @@ namespace StrangerThings.Gameplay.Entities
                 return false;
             }
 
-            entity.StartCoroutine(EatSequenceCoroutine(entity));
+            (entity as PlayerController).TryToEat(this, eatingPoint, lookAtPoint);
             return true;
-        }
-
-		private IEnumerator EatSequenceCoroutine(EntityController entity)
-		{
-            entity.Movement.SetMovementEnabled(false);
-
-            Vector3 lookPosition = lookAtPoint.position;
-            lookPosition.y = 0f;
-
-            Vector3 eatingPosition = eatingPoint.position;
-            eatingPosition.y = 0f;
-
-            Quaternion lookRotation = Quaternion.LookRotation(lookPosition - eatingPosition, Vector3.up);
-
-            entity.transform.DOMove(eatingPosition, 0.2f);
-            entity.transform.DORotate(lookRotation.eulerAngles, 0.2f);
-            entity.Animator.Play("Bite Floor", 0.2f);
-
-            yield return new WaitForSeconds(deathDelay);
-
-            Destroy(gameObject);
-
-            yield return new WaitWhile(() => entity.Animator.IsPlaying("Bite Floor"));
-
-            entity.Movement.SetMovementEnabled(true);
         }
     }
 }

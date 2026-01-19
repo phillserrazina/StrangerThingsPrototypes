@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 
 using StrangerThings.Gameplay.Entities;
+using StrangerThings.Gameplay.Systems;
 
 namespace StrangerThings.UI
 {
@@ -13,22 +14,21 @@ namespace StrangerThings.UI
         [SerializeField] private Image healthBarImage;
         [SerializeField] private float animationDuration = 0.2f;
 
-        private EntityHealth playerHealth;
+        private PlayerManager playerManager;
+        private EntityController controller;
         private Tween currentUpdateTween;
         private float currentTargetAmount = 0f;
 
         // EXECUTION FUNCTIONS
-        private void Start()
+        private void Awake()
         {
-            playerHealth = FindFirstObjectByType<PlayerController>().Health;
-
-            playerHealth.OnTakeDamage += EntityHealth_OnTakeDamage;
-            playerHealth.OnDeath += EntityHealth_OnDeath;
+            playerManager = FindFirstObjectByType<PlayerManager>();
+            playerManager.OnPlayerSpawned += PlayerManager_OnPlayerSpawned;
         }
 
         private void OnDestroy()
         {
-            playerHealth.OnTakeDamage -= EntityHealth_OnTakeDamage;
+            controller.OnTakeDamage -= EntityHealth_OnTakeDamage;
         }
 
         // METHODS
@@ -46,9 +46,18 @@ namespace StrangerThings.UI
         }
 
         // CALLBACKS
+        private void PlayerManager_OnPlayerSpawned(PlayerController player)
+        {
+            controller = player;
+            controller.OnTakeDamage += EntityHealth_OnTakeDamage;
+            controller.OnDeath += EntityHealth_OnDeath;
+
+            playerManager.OnPlayerSpawned -= PlayerManager_OnPlayerSpawned;
+        }
+
         private void EntityHealth_OnTakeDamage()
         {
-            UpdateBar(playerHealth.CurrentHealth / playerHealth.MaxHealth);
+            UpdateBar(controller.CurrentHealthPercentage);
         }
 
         private void EntityHealth_OnDeath()

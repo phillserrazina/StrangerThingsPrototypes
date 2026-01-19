@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace StrangerThings.Gameplay.Entities
 {
     public class PlayerAttack : AttackHandler
@@ -8,11 +6,6 @@ namespace StrangerThings.Gameplay.Entities
         private int currentComboCounter = 1;
 
         private bool comboIsAllowed = false;
-
-        // CONSTRUCTOR
-        public PlayerAttack(EntityController controller, IMovement movement) : base(controller, movement)
-        {
-        }
 
         // METHODS
         public override void StartAttack(string attackName, IDamageable target)
@@ -43,9 +36,5 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         public void SetComboCounter(int comboCounter) => currentComboCounter = comboCounter;
-
-        // CALLBACKS
-
-        // HELPER CLASSES
     }
 }

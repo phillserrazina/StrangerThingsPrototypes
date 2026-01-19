@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,40 +13,63 @@ namespace StrangerThings.Gameplay.Entities
         [SerializeField] private CharacterController characterController;
 
         private EntityInteractionHandler interactions;
+        private EntityCurrencyHandler currency;
+        private EntityEatingHandler eating;
+
+        public event Action<CurrencyChangeData> OnCurrencyChanged;
 
         // EXECUTION FUNCTIONS
         public override void OnAwake()
         {
-            Movement = new PlayerMovement(characterController, config);
-            Attack = new PlayerAttack(this, Movement);
+            movement = new PlayerMovement(characterController, config, CameraManager.Instance);
+            attack = new PlayerAttack();
             interactions = new EntityInteractionHandler(this, config);
+            eating = new EntityEatingHandler(this, config);
+            currency = new EntityCurrencyHandler();
+
+            attack.OnAttackStarted += AttackHandler_OnAttackStarted;
+            attack.OnAttackFinished += AttackHandler_OnAttackFinished;
+            attack.OnKilledEntity += AttackHandler_OnKilledEntity;
+
+            eating.OnBeganEating += EntityEatingHandler_OnBeganEating;
+            eating.OnEntityEaten += EntityEatingHandler_OnEntityEaten;
+            eating.OnFinishedEating += EntityEatingHandler_OnFinishedEating;
+
+            currency.OnCurrencyChanged += EntityCurrencyHandler_OnCurrencyChanged;
 
             base.OnAwake();
         }
 
         private void Update()
         {
-            Movement.Update(Time.deltaTime);
-            Animations.Update(Time.deltaTime);
+            movement.Update(Time.deltaTime);
+            animations.Update(Time.deltaTime);
             interactions.Update(Time.deltaTime);
+        }
 
-            if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
-            {
-                CameraManager.Instance.SetActiveCamera("Sprint Camera");
-                (Movement as PlayerMovement).IsSprinting = true;
-            }
-            else if (Keyboard.current.leftShiftKey.wasReleasedThisFrame)
-            {
-                CameraManager.Instance.SetActiveCamera("Default Camera");
-                (Movement as PlayerMovement).IsSprinting = false;
-            }
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+
+            attack.OnAttackStarted -= AttackHandler_OnAttackStarted;
+            attack.OnAttackFinished -= AttackHandler_OnAttackFinished;
+            attack.OnKilledEntity -= AttackHandler_OnKilledEntity;
+
+            eating.OnEntityEaten -= EntityEatingHandler_OnEntityEaten;
+
+            currency.OnCurrencyChanged -= EntityCurrencyHandler_OnCurrencyChanged;
         }
 
         // METHODS
         public void OnMove(InputValue input)
         {
             Vector2 inputValue = input.Get<Vector2>();
-            Movement.ReceiveMovementInput(new Vector3(inputValue.x, 0f, inputValue.y));
+            movement.ReceiveMovementInput(new Vector3(inputValue.x, 0f, inputValue.y));
+        }
+
+        public void OnSprint(InputValue input)
+        {
+            (movement as PlayerMovement).SetSprintActive(input.isPressed);
         }
 
         public void OnInteract(InputValue input)
@@ -59,7 +84,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             if (input.isPressed)
             {
-                Attack.StartAttack("Light Attack", null);
+                attack.StartAttack("Light Attack", null);
             }
         }
 
@@ -67,10 +92,66 @@ namespace StrangerThings.Gameplay.Entities
         {
             if (input.isPressed)
             {
-                Attack.StartAttack("Heavy Attack", null);
+                attack.StartAttack("Heavy Attack", null);
             }
         }
 
-        public void TeleportTo(Vector3 point, Quaternion? rotation = null) => Movement.TeleportTo(point, rotation);
+        public void TryToEat(EatableEntityHandler entity, Transform eatPoint, Transform lookAtPoint)
+        {
+            eating.Eat(entity, eatPoint, lookAtPoint);
+        }
+
+        public void TeleportTo(Vector3 point, Quaternion? rotation = null) => movement.TeleportTo(point, rotation);
+
+        public void EnableComboPress()
+        {
+            (attack as PlayerAttack).EnableComboPress();
+        }
+
+        public void DisableComboPress()
+        {
+            (attack as PlayerAttack).DisableComboPress();
+        }
+
+        public void SetComboCounter(int value)
+        {
+            (attack as PlayerAttack).SetComboCounter(value);
+        }
+
+        // CALLBACKS
+        private void AttackHandler_OnAttackStarted(string attackName)
+        {
+            movement.SetMovementEnabled(false);
+        }
+
+        private void AttackHandler_OnAttackFinished()
+        {
+            movement.SetMovementEnabled(true);
+        }
+
+        private void AttackHandler_OnKilledEntity(EntityController target)
+        {
+            currency.Add(CurrencyTypes.Blood, 50);
+        }
+
+        private void EntityEatingHandler_OnBeganEating(EatableEntityHandler target)
+        {
+            movement.SetMovementEnabled(false);
+        }
+
+        private void EntityEatingHandler_OnEntityEaten(EatableEntityHandler target)
+        {
+            currency.Add(CurrencyTypes.Flesh, 100);
+        }
+
+        private void EntityEatingHandler_OnFinishedEating()
+        {
+            movement.SetMovementEnabled(true);
+        }
+
+        private void EntityCurrencyHandler_OnCurrencyChanged(CurrencyChangeData changeData)
+        {
+            OnCurrencyChanged?.Invoke(changeData);
+        }
     }
 }

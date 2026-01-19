@@ -1,5 +1,6 @@
-using StrangerThings.Gameplay.Entities;
 using UnityEngine;
+
+using StrangerThings.Gameplay.Entities;
 
 public class AttackAnimationBehaviour : StateMachineBehaviour
 {
@@ -18,7 +19,7 @@ public class AttackAnimationBehaviour : StateMachineBehaviour
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animator.GetComponentInParent<EntityController>().Attack.FinishAttack();
+        animator.GetComponentInParent<EntityController>().FinishAttack();
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()

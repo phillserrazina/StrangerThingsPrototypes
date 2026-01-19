@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 using Lucerna.Entities;
@@ -6,7 +8,7 @@ using StrangerThings.Gameplay.Data;
 
 namespace StrangerThings.Gameplay.Entities
 {
-	public class AnimationHandler
+	public class AnimationHandler : IDisposable
 	{
 		// VARIABLES
 		private readonly EntityHealth health;
@@ -40,7 +42,7 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // METHODS
-        public void CleanUp()
+        public void Dispose()
         {
             health.OnTakeDamage -= EntityHealth_OnTakeDamage;
             health.OnDeath -= EntityHealth_OnDeath;
@@ -63,5 +65,5 @@ namespace StrangerThings.Gameplay.Entities
         {
             animator.Play(attackName, 0.1f);
         }
-	}
+    }
 }

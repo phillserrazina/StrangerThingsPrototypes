@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 using Lucerna.Entities;
@@ -25,23 +27,35 @@ namespace StrangerThings.Gameplay.Entities
 			}
 		}
 
-		public EntityHealth Health { get; protected set; }
-		public IMovement Movement { get; protected set; }
-		public AttackHandler Attack { get; protected set; }
-		public AnimationHandler Animations { get; protected set; }
+        public bool IsDead => health.CurrentHealth <= 0f;
+        public float CurrentHealthPercentage => health.CurrentHealth / health.MaxHealth;
+
+        protected EntityHealth health;
+		protected IMovement movement;
+		protected AttackHandler attack;
+		protected AnimationHandler animations;
+
+        public event Action OnTakeDamage;
+        public event Action OnDeath;
 
         // EXECUTION FUNCTIONS
         public override void OnAwake()
         {
             base.OnAwake();
 
-			Health = new EntityHealth(this, config);
-            Animations = new AnimationHandler(Animator, Health, Movement, Attack, config);
+			health = new EntityHealth(this, config);
+            animations = new AnimationHandler(Animator, health, movement, attack, config);
+
+            health.OnTakeDamage += EntityHealth_OnTakeDamage;
+            health.OnDeath += EntityHealth_OnDeath;
         }
 
         protected virtual void OnDestroy()
         {
-			Animations.CleanUp();
+            health.OnTakeDamage -= EntityHealth_OnTakeDamage;
+            health.OnDeath -= EntityHealth_OnDeath;
+
+            animations.Dispose();
         }
 
         // METHODS
@@ -50,7 +64,28 @@ namespace StrangerThings.Gameplay.Entities
 
         public void TakeDamage(float damage)
         {
-			Health.TakeDamage(damage);
+			health.TakeDamage(damage);
+        }
+
+        public void DealDamage(IDamageable damageable)
+        {
+            attack.DealDamage(damageable);
+        }
+
+        public void FinishAttack()
+        {
+            attack.FinishAttack();
+        }
+
+        // CALLBACKS
+        private void EntityHealth_OnTakeDamage()
+        {
+            OnTakeDamage?.Invoke();
+        }
+
+        private void EntityHealth_OnDeath()
+        {
+            OnDeath?.Invoke();
         }
     }
 }

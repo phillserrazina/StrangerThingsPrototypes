@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -5,18 +6,19 @@ using UnityEngine;
 using DG.Tweening;
 
 using StrangerThings.Gameplay.Environment;
-using System.Linq;
 
 namespace StrangerThings.Gameplay.Entities
 {
     public class ElevenAttackHandler : AttackHandler
     {
         // VARIABLES
+        private readonly EntityController controller;
         private readonly List<DamageBox> projectileList;
 
         // EXECUTION FUNCTIONS
-        public ElevenAttackHandler(EntityController controller, IMovement movement) : base(controller, movement)
+        public ElevenAttackHandler(EntityController controller)
         {
+            this.controller = controller;
             projectileList = new(MonoBehaviour.FindObjectsByType<DamageBox>(FindObjectsSortMode.None));
         }
 

@@ -49,18 +49,18 @@ namespace StrangerThings.Gameplay.Entities
 
         public void EnableComboPress()
         {
-            if (controller.Attack is PlayerAttack playerAttack)
+            if (controller is PlayerController player)
             {
-                playerAttack.EnableComboPress();
+                player.EnableComboPress();
             }
         }
 
         public void ResetCombo()
         {
-            if (controller.Attack is PlayerAttack playerAttack)
+            if (controller is PlayerController player)
             {
-                playerAttack.DisableComboPress();
-                playerAttack.SetComboCounter(1);
+                player.DisableComboPress();
+                player.SetComboCounter(1);
             }
         }
     }

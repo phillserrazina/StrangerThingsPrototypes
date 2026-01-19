@@ -21,6 +21,7 @@ namespace StrangerThings.Gameplay.Data
 
         [Header("Interactions")]
         public float InteractionRange = 1f;
+        public float EatingDestroyDelay = 4f;
 
         [Header("Animations")]
         public float BlendSpeed = 10f;

@@ -23,7 +23,7 @@ namespace StrangerThings.Gameplay.Entities
             currentTarget = GetClosestTarget();
             currentState = new AttackState(controller, currentTarget, config);
 
-            controller.Health.OnDeath += EntityHealth_OnDeath;
+            controller.OnDeath += EntityController_OnDeath;
         }
 
         // EXECUTION FUNCTIONS
@@ -40,7 +40,7 @@ namespace StrangerThings.Gameplay.Entities
                 }
             }
 
-            if (currentTarget.Health.CurrentHealth <= 0f)
+            if (currentTarget.IsDead)
             {
                 currentState = new IdleState(controller);
             }
@@ -55,9 +55,10 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // CALLBACKS
-        private void EntityHealth_OnDeath()
+        private void EntityController_OnDeath()
         {
             currentState = new IdleState(controller);
+            controller.OnDeath -= EntityController_OnDeath;
         }
     }
 
@@ -81,7 +82,7 @@ namespace StrangerThings.Gameplay.Entities
         // CONSTRUCTOR
         public IdleState(AIController controller) : base(controller)
         {
-            controller.Movement.Stop();
+            controller.Stop();
         }
     }
 
@@ -106,20 +107,20 @@ namespace StrangerThings.Gameplay.Entities
         {
             base.Update(deltaTime);
 
-            if (!controller.Attack.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > config.AttackRange)
+            if (!controller.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > config.AttackRange)
             {
-                controller.Movement.ReceiveMovementInput(target.transform.position);
+                controller.MoveTo(target.transform.position);
                 return;
             }
 
-            controller.Movement.Stop();
+            controller.Stop();
             controller.transform.LookAt(target.transform.position);
 
             currentCooldown -= deltaTime;
 
             if (currentCooldown <= 0f)
             {
-                controller.Attack.StartAttack("Attack", target);
+                controller.StartAttack("Attack", target);
                 currentCooldown = cooldown;
             }
         }

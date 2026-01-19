@@ -11,7 +11,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             if (other.TryGetComponent(out IDamageable damageable) && (Object)damageable != Controller)
             {
-                Controller.Attack.DealDamage(damageable);
+                Controller.DealDamage(damageable);
             }
         }
     }

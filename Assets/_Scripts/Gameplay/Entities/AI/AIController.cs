@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,18 +12,20 @@ namespace StrangerThings.Gameplay.Entities
 
         private AIBrain brain;
 
+        public bool IsAttacking => attack.IsAttacking;
+
         // EXECUTION FUNCTIONS
         public override void OnAwake()
         {
-            Movement = new AIMovement(agent, config);
+            movement = new AIMovement(agent, config);
 
             if (config.name.Contains("Guard"))
             {
-                Attack = new AttackHandler(this, Movement);
+                attack = new AttackHandler();
             }
             else if (config.name.Contains("Eleven"))
             {
-                Attack = new ElevenAttackHandler(this, Movement);
+                attack = new ElevenAttackHandler(this);
             }
 
             base.OnAwake();
@@ -32,8 +36,24 @@ namespace StrangerThings.Gameplay.Entities
         private void Update()
         {
             brain.Update(Time.deltaTime);
-            Movement.Update(Time.deltaTime);
-            Animations.Update(Time.deltaTime);
+            movement.Update(Time.deltaTime);
+            animations.Update(Time.deltaTime);
+        }
+
+        // METHODS
+        public void MoveTo(Vector3 position)
+        {
+            movement.ReceiveMovementInput(position);
+        }
+
+        public void Stop()
+        {
+            movement.Stop();
+        }
+
+        public void StartAttack(string attackName, EntityController target)
+        {
+            attack.StartAttack(attackName, target);
         }
     }
 }

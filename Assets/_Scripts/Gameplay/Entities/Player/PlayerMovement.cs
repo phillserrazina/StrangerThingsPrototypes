@@ -1,5 +1,6 @@
 using UnityEngine;
 
+using Lucerna.Managers;
 using StrangerThings.Gameplay.Data;
 
 namespace StrangerThings.Gameplay.Entities
@@ -29,29 +30,29 @@ namespace StrangerThings.Gameplay.Entities
         private readonly EntityConfigSO config;
         private readonly CharacterController characterController;
 
-        private readonly Camera camera;
+        private readonly CameraManager cameraManager;
 
         private Vector3 currentInput;
         private Vector3 currentDirection;
 
-        public bool IsSprinting = false;
+        public bool IsSprinting { get; private set; } = false;
 
         private bool movementIsEnabled = true;
 
         // CONSTRUCTOR
-        public PlayerMovement(CharacterController characterController, EntityConfigSO config)
+        public PlayerMovement(CharacterController characterController, EntityConfigSO config, CameraManager cameraManager)
         {
             this.characterController = characterController;
             this.config = config;
 
-            camera = Camera.main;
+            this.cameraManager = cameraManager;
         }
 
         // EXECUTION FUNCTIONS
         public void Update(float deltaTime)
         {
-            Vector3 movementInput = camera.transform.forward * currentInput.z
-                                    + camera.transform.right * currentInput.x;
+            Vector3 movementInput = cameraManager.CurrentActiveCamera.transform.forward * currentInput.z
+                                    + cameraManager.CurrentActiveCamera.transform.right * currentInput.x;
             movementInput.y = 0f;
 
             if (!movementIsEnabled)
@@ -81,6 +82,12 @@ namespace StrangerThings.Gameplay.Entities
         public void ReceiveMovementInput(Vector3 input)
         {
             currentInput = input;
+        }
+
+        public void SetSprintActive(bool isActive)
+        {
+            IsSprinting = isActive;
+            cameraManager.SetActiveCamera(isActive ? "Sprint Camera" : "Default Camera");
         }
 
         public void Stop()
