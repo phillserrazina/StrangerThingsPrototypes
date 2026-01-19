@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using Lucerna.Managers;
 
@@ -12,11 +13,18 @@ namespace StrangerThings.Gameplay.Entities
         public event Action<IDamageable> OnDealtDamage;
         public event Action<EntityController> OnKilledEntity;
 
+        private readonly List<ActionLock> attackLocks = new();
+
         public bool IsAttacking { get; private set; } = false;
 
         // METHODS
         public virtual void StartAttack(string attackName, IDamageable target)
         {
+            if (attackLocks.Count > 0)
+            {
+                return;
+            }
+
             IsAttacking = true;
             OnAttackStarted?.Invoke(attackName);
         }
@@ -41,6 +49,21 @@ namespace StrangerThings.Gameplay.Entities
         {
             IsAttacking = false;
             OnAttackFinished?.Invoke();
+        }
+
+        public void AddAttackLock()
+        {
+            attackLocks.Add(new());
+            
+            if (IsAttacking)
+            {
+                FinishAttack();
+            }
+        }
+
+        public void RemoveAttackLock()
+        {
+            attackLocks.RemoveAt(0);
         }
     }
 }

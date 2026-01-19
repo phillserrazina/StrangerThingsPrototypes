@@ -92,7 +92,6 @@ namespace StrangerThings.Gameplay.Entities
         protected readonly EntityController target;
         protected readonly EntityConfigSO config;
 
-        private readonly float cooldown = 3f;
         private float currentCooldown = 0f;
 
         // CONSTRUCTOR
@@ -121,7 +120,7 @@ namespace StrangerThings.Gameplay.Entities
             if (currentCooldown <= 0f)
             {
                 controller.StartAttack("Attack", target);
-                currentCooldown = cooldown;
+                currentCooldown = config.AttackCooldown;
             }
         }
     }

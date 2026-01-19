@@ -18,6 +18,7 @@ namespace StrangerThings.Gameplay.Data
 
         [Header("Attack")]
         public float AttackRange = 10f;
+        public float AttackCooldown = 1f;
 
         [Header("Interactions")]
         public float InteractionRange = 1f;

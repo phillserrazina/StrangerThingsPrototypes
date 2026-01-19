@@ -28,6 +28,8 @@ namespace StrangerThings.Gameplay.Entities
             this.attack = attack;
             this.config = config;
 
+            movement.OnBeganMoving += IMovement_OnBeganMoving;
+
             health.OnTakeDamage += EntityHealth_OnTakeDamage;
             health.OnDeath += EntityHealth_OnDeath;
 
@@ -44,6 +46,8 @@ namespace StrangerThings.Gameplay.Entities
         // METHODS
         public void Dispose()
         {
+            movement.OnBeganMoving -= IMovement_OnBeganMoving;
+
             health.OnTakeDamage -= EntityHealth_OnTakeDamage;
             health.OnDeath -= EntityHealth_OnDeath;
 
@@ -51,19 +55,29 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // CALLBACKS
+        private void IMovement_OnBeganMoving()
+        {
+            animator.Play("Locomotion", 0.1f);
+        }
+
+        private void EntityHealth_OnTakeDamage()
+        {
+            if (movement.CurrentSpeed > 0f)
+            {
+                return;
+            }
+
+            animator.Play("Take Damage", 0.1f, 0.2f, true);
+        }
+
         private void EntityHealth_OnDeath()
         {
             animator.Play("Death", 0.1f, 0.5f);
         }
 
-        private void EntityHealth_OnTakeDamage()
-        {
-            animator.Play("Take Damage", 0.1f, 0.2f, true);
-        }
-
         private void AttackHandler_OnAttackStarted(string attackName)
         {
-            animator.Play(attackName, 0.1f);
+            animator.Play(attackName, 0.1f, startOverIfAlreadyPlaying: true);
         }
     }
 }

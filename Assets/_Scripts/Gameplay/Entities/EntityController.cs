@@ -5,6 +5,7 @@ using UnityEngine;
 using Lucerna.Entities;
 
 using StrangerThings.Gameplay.Data;
+using System.Collections.Generic;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -77,6 +78,16 @@ namespace StrangerThings.Gameplay.Entities
             attack.FinishAttack();
         }
 
+        public void Shoot(IDamageable target)
+        {
+            Gun equippedGun = GetComponentInChildren<Gun>();
+
+            if (equippedGun != null)
+            {
+                equippedGun.Shoot(this, target);
+            }
+        }
+
         // CALLBACKS
         private void EntityHealth_OnTakeDamage()
         {
@@ -85,6 +96,8 @@ namespace StrangerThings.Gameplay.Entities
 
         private void EntityHealth_OnDeath()
         {
+            attack.AddAttackLock();
+            movement.AddMovementLock();
             OnDeath?.Invoke();
         }
     }

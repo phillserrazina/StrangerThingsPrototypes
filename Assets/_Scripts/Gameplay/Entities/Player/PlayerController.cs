@@ -12,9 +12,12 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         [SerializeField] private CharacterController characterController;
 
-        private EntityInteractionHandler interactions;
-        private EntityCurrencyHandler currency;
         private EntityEatingHandler eating;
+        private EntityCurrencyHandler currency;
+        private EntityInteractionHandler interactions;
+
+        public bool IsMoving => movement.CurrentSpeed > 0f;
+        public bool IsSprinting => movement.CurrentSpeed > 1.5f;
 
         public event Action<CurrencyChangeData> OnCurrencyChanged;
 
@@ -121,12 +124,12 @@ namespace StrangerThings.Gameplay.Entities
         // CALLBACKS
         private void AttackHandler_OnAttackStarted(string attackName)
         {
-            movement.SetMovementEnabled(false);
+            movement.AddMovementLock();
         }
 
         private void AttackHandler_OnAttackFinished()
         {
-            movement.SetMovementEnabled(true);
+            movement.RemoveMovementLock();
         }
 
         private void AttackHandler_OnKilledEntity(EntityController target)
@@ -136,7 +139,8 @@ namespace StrangerThings.Gameplay.Entities
 
         private void EntityEatingHandler_OnBeganEating(EatableEntityHandler target)
         {
-            movement.SetMovementEnabled(false);
+            attack.AddAttackLock();
+            movement.AddMovementLock();
         }
 
         private void EntityEatingHandler_OnEntityEaten(EatableEntityHandler target)
@@ -146,12 +150,18 @@ namespace StrangerThings.Gameplay.Entities
 
         private void EntityEatingHandler_OnFinishedEating()
         {
-            movement.SetMovementEnabled(true);
+            attack.RemoveAttackLock();
+            movement.RemoveMovementLock();
         }
 
         private void EntityCurrencyHandler_OnCurrencyChanged(CurrencyChangeData changeData)
         {
             OnCurrencyChanged?.Invoke(changeData);
         }
+    }
+
+    public struct ActionLock
+    {
+
     }
 }

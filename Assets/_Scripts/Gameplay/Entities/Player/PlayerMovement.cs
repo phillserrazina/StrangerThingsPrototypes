@@ -1,7 +1,10 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 
 using Lucerna.Managers;
 using StrangerThings.Gameplay.Data;
+using System;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -12,7 +15,7 @@ namespace StrangerThings.Gameplay.Entities
         {
             get
             {
-                if (!movementIsEnabled)
+                if (movementLocks.Count > 0)
                 {
                     return 0f;
                 }
@@ -34,10 +37,12 @@ namespace StrangerThings.Gameplay.Entities
 
         private Vector3 currentInput;
         private Vector3 currentDirection;
+        private readonly List<ActionLock> movementLocks = new();
 
         public bool IsSprinting { get; private set; } = false;
 
-        private bool movementIsEnabled = true;
+        public event Action OnBeganMoving;
+        public event Action OnStoppedMoving;
 
         // CONSTRUCTOR
         public PlayerMovement(CharacterController characterController, EntityConfigSO config, CameraManager cameraManager)
@@ -55,7 +60,7 @@ namespace StrangerThings.Gameplay.Entities
                                     + cameraManager.CurrentActiveCamera.transform.right * currentInput.x;
             movementInput.y = 0f;
 
-            if (!movementIsEnabled)
+            if (movementLocks.Count > 0)
             {
                 movementInput = Vector3.zero;
             }
@@ -82,18 +87,40 @@ namespace StrangerThings.Gameplay.Entities
         public void ReceiveMovementInput(Vector3 input)
         {
             currentInput = input;
+
+            if (movementLocks.Count > 0)
+            {
+                return;
+            }
+
+            if (input.magnitude > 0f)
+            {
+                OnBeganMoving?.Invoke();
+            }
+            else
+            {
+                OnStoppedMoving?.Invoke();
+            }
         }
 
         public void SetSprintActive(bool isActive)
         {
             IsSprinting = isActive;
-            cameraManager.SetActiveCamera(isActive ? "Sprint Camera" : "Default Camera");
+            
+            if (movementLocks.Count == 0)
+            {
+                cameraManager.SetActiveCamera(isActive ? "Sprint Camera" : "Default Camera");
+            }
         }
 
         public void Stop()
         {
             currentDirection = Vector3.zero;
             characterController.Move(Vector3.zero);
+
+            cameraManager.SetActiveCamera("Default Camera");
+
+            OnStoppedMoving?.Invoke();
         }
 
         public void TeleportTo(Vector3 point, Quaternion? rotation = null)
@@ -109,14 +136,15 @@ namespace StrangerThings.Gameplay.Entities
             characterController.enabled = true;
         }
 
-        public void SetMovementEnabled(bool enabled)
+        public void AddMovementLock()
         {
-            movementIsEnabled = enabled;
+            movementLocks.Add(new());
+            Stop();
+        }
 
-            if (!movementIsEnabled)
-            {
-                Stop();
-            }
+        public void RemoveMovementLock()
+        {
+            movementLocks.RemoveAt(0);
         }
     }
 }

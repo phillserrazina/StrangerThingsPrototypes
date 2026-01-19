@@ -18,5 +18,8 @@ MonoBehaviour:
   MovementSpeed: 5
   SprintSpeed: 6
   MovementSmoothness: 5
+  AttackRange: 10
+  AttackCooldown: 1
   InteractionRange: 1
+  EatingDestroyDelay: 4
   BlendSpeed: 10
