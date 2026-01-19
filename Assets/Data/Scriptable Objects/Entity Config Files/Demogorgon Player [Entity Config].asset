@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3606f5d2cf51e6e4cb8fffca436cbf51, type: 3}
   m_Name: 'Demogorgon Player [Entity Config]'
   m_EditorClassIdentifier: StrangerThings.Gameplay::StrangerThings.Data.EntityConfigSO
-  Health: 25
+  Health: 100
   TakeDamageEffect: {fileID: 0}
   GetEatenEffect: {fileID: 0}
   MovementSpeed: 3
   SprintSpeed: 6
   MovementSmoothness: 5
+  AttackRange: 10
+  AttackCooldown: 1
   InteractionRange: 1
+  EatingDestroyDelay: 4
   BlendSpeed: 5

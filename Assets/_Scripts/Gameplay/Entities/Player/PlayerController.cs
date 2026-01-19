@@ -12,6 +12,10 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         [SerializeField] private CharacterController characterController;
 
+        [Header("Debug")]
+        private int MovementLocks => movement == null ? 0 : (movement as PlayerMovement).MovementLocksCount;
+        private int AttackLocks => attack == null ? 0 : attack.AttackLockCount;
+
         private EntityEatingHandler eating;
         private EntityCurrencyHandler currency;
         private EntityInteractionHandler interactions;
@@ -31,6 +35,7 @@ namespace StrangerThings.Gameplay.Entities
             currency = new EntityCurrencyHandler();
 
             attack.OnAttackStarted += AttackHandler_OnAttackStarted;
+            attack.OnAttackInterrupted += AttackHandler_OnAttackInterrupted;
             attack.OnAttackFinished += AttackHandler_OnAttackFinished;
             attack.OnKilledEntity += AttackHandler_OnKilledEntity;
 
@@ -122,15 +127,9 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // CALLBACKS
-        private void AttackHandler_OnAttackStarted(string attackName)
-        {
-            movement.AddMovementLock();
-        }
-
-        private void AttackHandler_OnAttackFinished()
-        {
-            movement.RemoveMovementLock();
-        }
+        private void AttackHandler_OnAttackStarted(string attackName) => movement.AddMovementLock();
+        private void AttackHandler_OnAttackInterrupted() => movement.RemoveMovementLock();
+        private void AttackHandler_OnAttackFinished() => movement.RemoveMovementLock();
 
         private void AttackHandler_OnKilledEntity(EntityController target)
         {
@@ -154,10 +153,7 @@ namespace StrangerThings.Gameplay.Entities
             movement.RemoveMovementLock();
         }
 
-        private void EntityCurrencyHandler_OnCurrencyChanged(CurrencyChangeData changeData)
-        {
-            OnCurrencyChanged?.Invoke(changeData);
-        }
+        private void EntityCurrencyHandler_OnCurrencyChanged(CurrencyChangeData changeData) => OnCurrencyChanged?.Invoke(changeData);
     }
 
     public struct ActionLock

@@ -5,7 +5,6 @@ using UnityEngine;
 using Lucerna.Entities;
 
 using StrangerThings.Gameplay.Data;
-using System.Collections.Generic;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -91,6 +90,7 @@ namespace StrangerThings.Gameplay.Entities
         // CALLBACKS
         private void EntityHealth_OnTakeDamage()
         {
+            attack.InterruptAttack();
             OnTakeDamage?.Invoke();
         }
 

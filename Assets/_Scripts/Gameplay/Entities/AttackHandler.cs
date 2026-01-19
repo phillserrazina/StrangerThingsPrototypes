@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 
+using UnityEngine;
+
 using Lucerna.Managers;
 
 namespace StrangerThings.Gameplay.Entities
@@ -9,11 +11,14 @@ namespace StrangerThings.Gameplay.Entities
     {
         // VARIABLES
         public event Action<string> OnAttackStarted;
+        public event Action OnAttackInterrupted;
         public event Action OnAttackFinished;
         public event Action<IDamageable> OnDealtDamage;
         public event Action<EntityController> OnKilledEntity;
 
         private readonly List<ActionLock> attackLocks = new();
+
+        public int AttackLockCount => attackLocks.Count;
 
         public bool IsAttacking { get; private set; } = false;
 
@@ -31,6 +36,14 @@ namespace StrangerThings.Gameplay.Entities
 
         public void DealDamage(IDamageable target)
         {
+            if (target is EntityController initialEntity)
+            {
+                if (initialEntity.IsDead)
+                {
+                    return;
+                }
+            }
+
             CameraManager.Instance.ShakeCamera(0.1f, 3f, 8f);
             target.TakeDamage(10f);
 
@@ -45,8 +58,24 @@ namespace StrangerThings.Gameplay.Entities
             }
         }
 
+        public void InterruptAttack()
+        {
+            if (!IsAttacking)
+            {
+                return;
+            }
+
+            IsAttacking = false;
+            OnAttackInterrupted?.Invoke();
+        }
+
         public virtual void FinishAttack()
         {
+            if (!IsAttacking)
+            {
+                return;
+            }
+
             IsAttacking = false;
             OnAttackFinished?.Invoke();
         }
@@ -57,7 +86,7 @@ namespace StrangerThings.Gameplay.Entities
             
             if (IsAttacking)
             {
-                FinishAttack();
+                InterruptAttack();
             }
         }
 

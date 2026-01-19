@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace StrangerThings.Gameplay.Entities
 {
     public class PlayerAttack : AttackHandler
@@ -13,7 +15,9 @@ namespace StrangerThings.Gameplay.Entities
             if (comboIsAllowed)
             {
                 currentComboCounter++;
+
                 DisableComboPress();
+                InterruptAttack();
             }
             else if (IsAttacking)
             {

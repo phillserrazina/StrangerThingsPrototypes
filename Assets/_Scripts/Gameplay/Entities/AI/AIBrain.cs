@@ -1,6 +1,7 @@
 using UnityEngine;
 
 using StrangerThings.Gameplay.Data;
+using System;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -21,7 +22,7 @@ namespace StrangerThings.Gameplay.Entities
             this.config = config;
 
             currentTarget = GetClosestTarget();
-            currentState = new AttackState(controller, currentTarget, config);
+            SetState(new AttackState(controller, currentTarget, config));
 
             controller.OnDeath += EntityController_OnDeath;
         }
@@ -32,7 +33,7 @@ namespace StrangerThings.Gameplay.Entities
             if (currentTarget == null)
             {
                 currentTarget = GetClosestTarget();
-                currentState = new AttackState(controller, currentTarget, config);
+                SetState(new AttackState(controller, currentTarget, config));
 
                 if (currentTarget == null)
                 {
@@ -42,7 +43,7 @@ namespace StrangerThings.Gameplay.Entities
 
             if (currentTarget.IsDead)
             {
-                currentState = new IdleState(controller);
+                SetState(new IdleState(controller));
             }
 
             currentState?.Update(deltaTime);
@@ -54,15 +55,21 @@ namespace StrangerThings.Gameplay.Entities
             return MonoBehaviour.FindFirstObjectByType<PlayerController>();
         }
 
+        protected void SetState(AIState state)
+        {
+            currentState?.Dispose();
+            currentState = state;
+        }
+
         // CALLBACKS
         private void EntityController_OnDeath()
         {
-            currentState = new IdleState(controller);
+            SetState(new IdleState(controller));
             controller.OnDeath -= EntityController_OnDeath;
         }
     }
 
-    public class AIState
+    public class AIState : IDisposable
     {
         // VARIABLES
         protected readonly AIController controller;
@@ -75,6 +82,7 @@ namespace StrangerThings.Gameplay.Entities
 
         // EXECUTION FUNCTIONS
         public virtual void Update(float deltaTime) { }
+        public virtual void Dispose() { }
     }
 
     public class IdleState : AIState
@@ -99,6 +107,8 @@ namespace StrangerThings.Gameplay.Entities
         {
             this.target = target;
             this.config = config;
+
+            controller.OnTakeDamage += AIController_OnTakeDamage;
         }
 
         // EXECUTION FUNCTIONS
@@ -108,7 +118,7 @@ namespace StrangerThings.Gameplay.Entities
 
             if (!controller.IsAttacking && Vector3.Distance(controller.transform.position, target.transform.position) > config.AttackRange)
             {
-                controller.MoveTo(target.transform.position);
+                //controller.MoveTo(target.transform.position);
                 return;
             }
 
@@ -122,6 +132,20 @@ namespace StrangerThings.Gameplay.Entities
                 controller.StartAttack("Attack", target);
                 currentCooldown = config.AttackCooldown;
             }
+        }
+
+        public override void Dispose()
+        {
+            base.Dispose();
+
+            controller.OnTakeDamage -= AIController_OnTakeDamage;
+        }
+
+        // CALLBACKS
+        private void AIController_OnTakeDamage()
+        {
+            controller.Stop();
+            currentCooldown = 2f;
         }
     }
 }

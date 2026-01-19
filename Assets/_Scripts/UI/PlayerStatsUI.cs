@@ -29,6 +29,7 @@ namespace StrangerThings.UI
         private void OnDestroy()
         {
             controller.OnTakeDamage -= EntityHealth_OnTakeDamage;
+            controller.OnDeath -= EntityHealth_OnDeath;
         }
 
         // METHODS

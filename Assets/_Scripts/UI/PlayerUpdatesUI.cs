@@ -1,9 +1,10 @@
 using UnityEngine;
+using TMPro;
+
+using DG.Tweening;
 
 using StrangerThings.Gameplay.Systems;
 using StrangerThings.Gameplay.Entities;
-using TMPro;
-using DG.Tweening;
 
 namespace StrangerThings.UI
 {
@@ -21,6 +22,10 @@ namespace StrangerThings.UI
         {
             playerManager = FindFirstObjectByType<PlayerManager>();
             playerManager.OnPlayerSpawned += PlayerManager_OnPlayerSpawned;
+
+            GameObject spawnedUpdate = Instantiate(updatePrefab, updateContents);
+            TMP_Text textComponent = spawnedUpdate.GetComponentInChildren<TMP_Text>();
+            textComponent.text = "";
         }
 
         private void OnDestroy()
@@ -33,6 +38,7 @@ namespace StrangerThings.UI
         {
             GameObject spawnedUpdate = Instantiate(updatePrefab, updateContents);
             TMP_Text textComponent = spawnedUpdate.GetComponentInChildren<TMP_Text>();
+            
             Color color = textComponent.color;
             color.a = 0f;
 

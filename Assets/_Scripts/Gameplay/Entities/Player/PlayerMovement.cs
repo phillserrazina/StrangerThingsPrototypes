@@ -38,6 +38,7 @@ namespace StrangerThings.Gameplay.Entities
         private Vector3 currentInput;
         private Vector3 currentDirection;
         private readonly List<ActionLock> movementLocks = new();
+        public int MovementLocksCount => movementLocks.Count;
 
         public bool IsSprinting { get; private set; } = false;
 

@@ -19,7 +19,10 @@ public class AttackAnimationBehaviour : StateMachineBehaviour
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animator.GetComponentInParent<EntityController>().FinishAttack();
+        if (stateInfo.normalizedTime > 0.9f)
+        {
+            animator.GetComponentInParent<EntityController>().FinishAttack();
+        }
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()

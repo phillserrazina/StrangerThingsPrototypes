@@ -26,7 +26,7 @@ namespace StrangerThings.Gameplay.Entities
         // METHODS
         public bool Interact(EntityController entity)
         {
-            if (controller.IsDead)
+            if (!controller.IsDead)
             {
                 return false;
             }
