@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Scenes/SampleScene.unity
+    path: Assets/_Scenes/Hawkins.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Scenes/Upside Down.unity
+    guid: 06c07beb46de59b44b5ac443a753b3d7
+  - enabled: 1
+    path: Assets/_Scenes/Gameplay.unity
+    guid: 798434c70dce8264994a9b28657a4fa3
+  - enabled: 1
+    path: Assets/_Scenes/UI.unity
+    guid: 06e2cc17a6be63f45a302a6432024fe9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

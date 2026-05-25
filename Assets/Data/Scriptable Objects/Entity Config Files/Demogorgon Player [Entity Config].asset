@@ -18,6 +18,7 @@ MonoBehaviour:
   MovementSpeed: 3
   SprintSpeed: 6
   MovementSmoothness: 5
+  FlightSpeed: 0
   AttackRange: 10
   AttackCooldown: 1
   InteractionRange: 1

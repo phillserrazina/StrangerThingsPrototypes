@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 using Lucerna.Managers;
+using StrangerThings.Gameplay.Systems;
+using DG.Tweening;
+using Unity.Cinemachine;
 
 namespace StrangerThings.Gameplay.Entities
 {
@@ -12,13 +15,13 @@ namespace StrangerThings.Gameplay.Entities
         // VARIABLES
         [SerializeField] private CharacterController characterController;
 
-        [Header("Debug")]
         private int MovementLocks => movement == null ? 0 : (movement as PlayerMovement).MovementLocksCount;
         private int AttackLocks => attack == null ? 0 : attack.AttackLockCount;
 
         private EntityEatingHandler eating;
         private EntityCurrencyHandler currency;
         private EntityInteractionHandler interactions;
+        private PlayerScan scan;
 
         public bool IsMoving => movement.CurrentSpeed > 0f;
         public bool IsSprinting => movement.CurrentSpeed > 1.5f;
@@ -46,6 +49,14 @@ namespace StrangerThings.Gameplay.Entities
             currency.OnCurrencyChanged += EntityCurrencyHandler_OnCurrencyChanged;
 
             base.OnAwake();
+
+            if (TryGet(out scan))
+            {
+                scan.OnScanStarted += PlayerScan_OnScanStarted;
+                scan.OnScanComplete += PlayerScan_OnScanComplete;
+            }
+
+            animations = new PlayerAnimationHandler(Animator, health, movement, attack, config, scan);
         }
 
         private void Update()
@@ -53,6 +64,11 @@ namespace StrangerThings.Gameplay.Entities
             movement.Update(Time.deltaTime);
             animations.Update(Time.deltaTime);
             interactions.Update(Time.deltaTime);
+
+            if (Keyboard.current.pKey.wasPressedThisFrame)
+            {
+                FindFirstObjectByType<WorldSwapManager>().BeginWorldSwapping();
+            }
         }
 
         protected override void OnDestroy()
@@ -66,42 +82,56 @@ namespace StrangerThings.Gameplay.Entities
             eating.OnEntityEaten -= EntityEatingHandler_OnEntityEaten;
 
             currency.OnCurrencyChanged -= EntityCurrencyHandler_OnCurrencyChanged;
+
+            if (scan != null)
+            {
+                scan.OnScanComplete -= PlayerScan_OnScanComplete;
+            }
         }
 
         // METHODS
-        public void OnMove(InputValue input)
+        public void Move(Vector3 input)
         {
-            Vector2 inputValue = input.Get<Vector2>();
-            movement.ReceiveMovementInput(new Vector3(inputValue.x, 0f, inputValue.y));
+            movement.ReceiveMovementInput(input);
         }
 
-        public void OnSprint(InputValue input)
+        public void OnSprint(bool isPressed)
         {
-            (movement as PlayerMovement).SetSprintActive(input.isPressed);
+            (movement as PlayerMovement).SetSprintActive(isPressed);
         }
 
-        public void OnInteract(InputValue input)
+        public void OnInteract(bool isPressed)
         {
-            if (input.isPressed)
+            if (isPressed)
             {
                 interactions.TryInteract();
             }
         }
 
-        public void OnLightAttack(InputValue input)
+        public void OnScan()
         {
-            if (input.isPressed)
+            scan.BeginScan();
+        }
+
+        public void OnLightAttack(bool isPressed)
+        {
+            if (isPressed)
             {
                 attack.StartAttack("Light Attack", null);
             }
         }
 
-        public void OnHeavyAttack(InputValue input)
+        public void OnHeavyAttack(bool isPressed)
         {
-            if (input.isPressed)
+            if (isPressed)
             {
                 attack.StartAttack("Heavy Attack", null);
             }
+        }
+
+        public void OnJump(bool isPressed)
+        {
+            (movement as PlayerMovement).SetFlightActive(isPressed);
         }
 
         public void TryToEat(EatableEntityHandler entity, Transform eatPoint, Transform lookAtPoint)
@@ -124,6 +154,31 @@ namespace StrangerThings.Gameplay.Entities
         public void SetComboCounter(int value)
         {
             (attack as PlayerAttack).SetComboCounter(value);
+        }
+
+        public void BeginUpgrades(Transform targetTransform)
+        {
+            float transitionDuration = 0.5f;
+
+            Animator.Play("Sit", transitionDuration);
+            movement.AddMovementLock();
+            attack.AddAttackLock();
+
+            CameraManager.Instance.CurrentActiveCamera.GetComponent<CinemachineInputAxisController>().enabled = false;
+
+            transform.DOMove(targetTransform.position, transitionDuration);
+            transform.DORotate(targetTransform.eulerAngles, transitionDuration);
+        }
+
+        public void StopUpgrades()
+        {
+            float transitionDuration = 0.5f;
+
+            CameraManager.Instance.CurrentActiveCamera.GetComponent<CinemachineInputAxisController>().enabled = true;
+
+            Animator.Play("Locomotion", transitionDuration);
+            movement.RemoveMovementLock();
+            attack.RemoveAttackLock();
         }
 
         // CALLBACKS
@@ -154,6 +209,18 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         private void EntityCurrencyHandler_OnCurrencyChanged(CurrencyChangeData changeData) => OnCurrencyChanged?.Invoke(changeData);
+
+        private void PlayerScan_OnScanStarted()
+        {
+            attack.AddAttackLock();
+            movement.AddMovementLock();
+        }
+
+        private void PlayerScan_OnScanComplete()
+        {
+            attack.RemoveAttackLock();
+            movement.RemoveMovementLock();
+        }
     }
 
     public struct ActionLock

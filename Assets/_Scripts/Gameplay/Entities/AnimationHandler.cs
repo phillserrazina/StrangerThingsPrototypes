@@ -12,7 +12,7 @@ namespace StrangerThings.Gameplay.Entities
 	{
 		// VARIABLES
 		private readonly EntityHealth health;
-		private readonly EntityAnimationLibrary animator;
+		protected readonly EntityAnimationLibrary animator;
         private readonly IMovement movement;
         private readonly AttackHandler attack;
 		private readonly EntityConfigSO config;
@@ -44,7 +44,7 @@ namespace StrangerThings.Gameplay.Entities
         }
 
         // METHODS
-        public void Dispose()
+        public virtual void Dispose()
         {
             movement.OnBeganMoving -= IMovement_OnBeganMoving;
 

@@ -16,6 +16,11 @@ namespace StrangerThings.Gameplay.Systems
             playerManager.OnPlayerSpawned += PlayerManager_OnPlayerSpawned;
         }
 
+        private void OnDestroy()
+        {
+            playerManager.OnPlayerSpawned -= PlayerManager_OnPlayerSpawned;
+        }
+
         // CALLBACKS
         private void PlayerManager_OnPlayerSpawned(Entities.PlayerController spawnedPlayer)
         {

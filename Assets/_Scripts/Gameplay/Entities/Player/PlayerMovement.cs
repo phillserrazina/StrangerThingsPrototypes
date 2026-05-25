@@ -33,7 +33,7 @@ namespace StrangerThings.Gameplay.Entities
         private readonly EntityConfigSO config;
         private readonly CharacterController characterController;
 
-        private readonly CameraManager cameraManager;
+        private CameraManager cameraManager;
 
         private Vector3 currentInput;
         private Vector3 currentDirection;
@@ -41,6 +41,7 @@ namespace StrangerThings.Gameplay.Entities
         public int MovementLocksCount => movementLocks.Count;
 
         public bool IsSprinting { get; private set; } = false;
+        public bool IsFlying { get; private set; } = false;
 
         public event Action OnBeganMoving;
         public event Action OnStoppedMoving;
@@ -57,6 +58,16 @@ namespace StrangerThings.Gameplay.Entities
         // EXECUTION FUNCTIONS
         public void Update(float deltaTime)
         {
+            if (cameraManager == null)
+            {
+                cameraManager = CameraManager.Instance;
+                
+                if (cameraManager == null)
+                {
+                    return;
+                }
+            }
+
             Vector3 movementInput = cameraManager.CurrentActiveCamera.transform.forward * currentInput.z
                                     + cameraManager.CurrentActiveCamera.transform.right * currentInput.x;
             movementInput.y = 0f;
@@ -79,7 +90,12 @@ namespace StrangerThings.Gameplay.Entities
                 currentVerticalSpeed = 0;
             }
 
-            currentVerticalSpeed += Physics.gravity.y * deltaTime;
+            if (IsFlying)
+            {
+                currentVerticalSpeed = config.FlightSpeed * deltaTime;
+            }
+
+            currentVerticalSpeed -= config.FallSpeed * deltaTime;
             velocity.y = currentVerticalSpeed;
             characterController.Move(velocity);
         }
@@ -112,6 +128,11 @@ namespace StrangerThings.Gameplay.Entities
             {
                 cameraManager.SetActiveCamera(isActive ? "Sprint Camera" : "Default Camera");
             }
+        }
+
+        public void SetFlightActive(bool isActive)
+        {
+            IsFlying = isActive;
         }
 
         public void Stop()
